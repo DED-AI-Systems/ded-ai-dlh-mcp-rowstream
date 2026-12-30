@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rowstream-mcp"
+version = "0.1.0"
+description = "Servidor MCP do Rowstream: agentes de IA acompanham, rodam e investigam as integrações de dados com as permissões do seu usuário."
+readme = "README.md"
+license = "Elastic-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "DED AI Systems" }]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.4,<3", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[project.scripts]
+rowstream-mcp = "rowstream_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://rowstream.com.br"
+Source = "https://github.com/DED-AI-Systems/ded-ai-dlh-mcp-rowstream"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rowstream_mcp"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # o ruff format cuida do tamanho; textos longos ficam inteiros
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
